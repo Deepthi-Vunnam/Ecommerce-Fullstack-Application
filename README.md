@@ -1,16 +1,83 @@
-# React + Vite
+# ProductHub
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React ecommerce frontend with a Django backend for signup/login.
 
-Currently, two official plugins are available:
+## Folder Structure
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```text
+PRODUTHUB/
+  backend/    Django API and database
+  frontend/   React + Vite ecommerce app
+```
 
-## React Compiler
+## Setup
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Install frontend dependencies:
 
-## Expanding the ESLint configuration
+```bash
+cd frontend
+npm install
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Create frontend environment file:
+
+```bash
+copy .env.example .env
+```
+
+Install Django if needed:
+
+```bash
+cd ..\backend
+pip install -r requirements.txt
+```
+
+Create the MySQL database first:
+
+```sql
+CREATE DATABASE producthub_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+
+By default Django will connect with:
+
+```text
+database: producthub_db
+user: root
+password: empty
+host: 127.0.0.1
+port: 3306
+```
+
+You can change these values with environment variables shown in `backend/.env.example`.
+For local setup, copy `backend/.env.example` to `backend/.env` and put your MySQL password in `MYSQL_PASSWORD`.
+
+Create the Django tables:
+
+```bash
+python manage.py migrate
+```
+
+Run the backend:
+
+```bash
+python manage.py runserver
+```
+
+Run the frontend in another terminal:
+
+```bash
+cd frontend
+npm run dev
+```
+
+Auth API endpoints:
+
+- `POST /api/auth/signup`
+- `POST /api/auth/login`
+- `POST /api/auth/logout`
+- `GET /api/auth/me`
+
+Passwords are hashed by Django before saving to the database.
+Login state uses Django's server-side session cookie. Auth credentials are not stored in `localStorage`.
+
+The frontend expects the Django API at `http://127.0.0.1:8000/api`.

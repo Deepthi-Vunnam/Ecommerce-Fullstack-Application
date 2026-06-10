@@ -1,0 +1,96 @@
+/* =====================
+CUSTOMER PAGE
+===================== */
+
+.customer-container {
+  width: min(600px, calc(100% - 2rem));
+  margin: 3rem auto;
+  background: #ffffff;
+  padding: 2rem;
+  border-radius: 24px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.06);
+
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.customer-container h2 {
+  margin: 0 0 1rem;
+  color: #0f172a;
+  font-size: 2rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.customer-container input,
+.customer-container textarea {
+  width: 100%;
+  padding: 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  font-size: 1rem;
+  outline: none;
+  box-sizing: border-box;
+  transition: 0.2s ease;
+  margin-top: 10px;
+}
+
+.customer-container input:focus,
+.customer-container textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.customer-container button:hover {
+  transform: translateY(-2px);
+}
+
+.customer-container textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.customer-container button {
+  border: none;
+  padding: 1rem;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #2563eb, #60a5fa);
+  color: white;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.customer-container button:hover {
+  transform: translateY(-2px);
+}
+.confirm-order-btn {
+  border: none;
+  padding: 1rem;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #2563eb, #60a5fa);
+  color: white;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.confirm-order-btn:hover {
+  transform: translateY(-2px);
+}
+/* Mobile */
+
+@media (max-width: 768px) {
+  .customer-container {
+    margin: 1.5rem auto;
+    padding: 1.5rem;
+  }
+
+  .customer-container h2 {
+    font-size: 1.6rem;
+  }
+}
